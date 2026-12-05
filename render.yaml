@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: talentiq-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TALENTIQ_PUBLIC_DEMO
+        value: "1"
+      - key: MATCH_MODE
+        value: lexical
