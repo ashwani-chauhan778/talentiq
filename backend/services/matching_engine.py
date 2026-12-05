@@ -14,7 +14,8 @@ class MatchingEngine:
     def __init__(self):
 
         self.model = None
-        self.mode = os.getenv("MATCH_MODE", "transformer")
+        self.mode = ("lexical" if os.getenv("TALENTIQ_PUBLIC_DEMO") == "1"
+                     else os.getenv("MATCH_MODE", "lexical"))
 
     def chunk_text(self, text, chunk_size=150, overlap=30):
 
